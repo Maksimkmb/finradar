@@ -1,0 +1,49 @@
+name: Weekly digest
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # every Monday 07:00 UTC (09:00/10:00 Kyiv)
+  workflow_dispatch:
+
+permissions:
+  contents: write          # to persist the SQLite history in the `data` branch
+
+concurrency: weekly-digest
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FINRADAR_MODEL: ${{ vars.FINRADAR_MODEL || 'claude-opus-5-5' }}
+      FINRADAR_DB: data/finradar.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.12
+
+      - name: Restore history from `data` branch
+        run: |
+          mkdir -p data
+          if git fetch origin data --depth=1 2>/dev/null; then
+            git show origin/data:finradar.db > data/finradar.db || rm -f data/finradar.db
+          fi
+
+      - name: Collect → analyze → digest → Telegram
+        run: uv run finradar run-weekly --send
+
+      - name: Persist history to `data` branch
+        if: always()
+        run: |
+          [ -f data/finradar.db ] || exit 0
+          cp data/finradar.db /tmp/finradar.db
+          git config user.name "finradar-bot"
+          git config user.email "finradar-bot@users.noreply.github.com"
+          git checkout --orphan data-tmp
+          git rm -rf --cached . >/dev/null
+          cp /tmp/finradar.db finradar.db
+          git add -f finradar.db
+          git commit -m "data: snapshot $(date -u +%F)"
+          git push -f origin data-tmp:data

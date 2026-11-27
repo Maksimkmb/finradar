@@ -1,0 +1,91 @@
+# Tracked competitors. Source types:
+#   appstore   - app_id: numeric App Store id, country: ua/gb/de...
+#   googleplay - app_id: Android package name
+#   news       - query: Google News RSS search (last 7 days)
+#   rss        - url: blog/changelog feed
+#   webpage    - url: tariffs/pricing page (text diff); render_js: true needs the `js` extra
+# All IDs were verified against the public App Store / Google Play APIs (2026-11).
+
+competitors:
+  # ---------------- Ukraine ----------------
+  - name: monobank
+    region: UA
+    aliases: [mono, монобанк, Universal Bank]
+    sources:
+      - {type: appstore, app_id: "1287005205", country: ua}
+      - {type: googleplay, app_id: com.ftband.mono}
+      - {type: news, query: monobank, country: ua, lang: uk}
+      - {type: webpage, url: "https://www.monobank.ua/tarifs", label: "monobank — тарифи"}
+
+  - name: ПриватБанк
+    region: UA
+    aliases: [Приват24, PrivatBank, Приват]
+    sources:
+      - {type: appstore, app_id: "1333984846", country: ua}
+      - {type: googleplay, app_id: ua.privatbank.ap24}
+      - {type: news, query: "ПриватБанк Приват24", country: ua, lang: uk}
+
+  - name: ПУМБ
+    region: UA
+    aliases: [PUMB, FUIB]
+    sources:
+      - {type: appstore, app_id: "1373626840", country: ua}
+      - {type: googleplay, app_id: com.fuib.android.spot.online}
+      - {type: news, query: ПУМБ, country: ua, lang: uk}
+
+  - name: Sense Bank
+    region: UA
+    aliases: [Сенс Банк, Sense SuperApp, Sense]
+    sources:
+      - {type: appstore, app_id: "1494135206", country: ua}
+      - {type: googleplay, app_id: ua.alfabank.mobile.android}
+      - {type: news, query: "Sense Bank", country: ua, lang: uk}
+
+  - name: izibank
+    region: UA
+    aliases: [ізібанк]
+    sources:
+      - {type: appstore, app_id: "1539286439", country: ua}
+      - {type: googleplay, app_id: ua.izibank.app}
+      - {type: news, query: izibank, country: ua, lang: uk}
+
+  - name: A-Bank
+    region: UA
+    aliases: [А-Банк, àbank, абанк, А-Банку]
+    sources:
+      - {type: appstore, app_id: "1261267716", country: ua}
+      - {type: googleplay, app_id: ua.com.abank}
+      - {type: news, query: "А-Банк", country: ua, lang: uk}
+
+  # ---------------- Global fintech ----------------
+  - name: Revolut
+    region: Global
+    aliases: []
+    sources:
+      - {type: appstore, app_id: "932493382", country: gb}
+      - {type: googleplay, app_id: com.revolut.revolut, country: gb, lang: en}
+      - {type: news, query: Revolut, country: gb, lang: en}
+      - {type: webpage, url: "https://www.revolut.com/our-pricing-plans/", label: "Revolut — pricing plans"}
+
+  - name: Wise
+    region: Global
+    aliases: [TransferWise]
+    sources:
+      - {type: appstore, app_id: "612261027", country: gb}
+      - {type: news, query: "Wise fintech", country: gb, lang: en}
+      - {type: webpage, url: "https://wise.com/gb/pricing/send-money", label: "Wise — send money pricing"}
+
+  - name: N26
+    region: Global
+    aliases: []
+    sources:
+      - {type: appstore, app_id: "956857223", country: de}
+      - {type: news, query: "N26 bank", country: gb, lang: en}
+
+  - name: Monzo
+    region: Global
+    aliases: []
+    sources:
+      - {type: appstore, app_id: "1052238659", country: gb}
+      - {type: news, query: "Monzo bank", country: gb, lang: en}
+      - {type: webpage, url: "https://monzo.com/current-account/plans", label: "Monzo — plans"}
